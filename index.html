@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7fc">
+  <title>할 일 목록</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="workspace">
+    <header class="overview">
+      <div class="heading">
+        <span class="app-icon" aria-hidden="true"></span>
+        <h1>할 일 목록</h1>
+      </div>
+      <div class="progress">
+        <div id="progress-ring" class="progress-ring" aria-hidden="true"></div>
+        <div class="progress-text">
+          <span class="progress-label">완료 현황</span>
+          <p id="task-count" role="status">0 / 0개</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="task-panel" aria-label="할 일 관리">
+      <form id="task-form" class="composer">
+        <label for="task-title">새 할 일</label>
+        <div class="composer-controls">
+          <input id="task-title" name="title" type="text" placeholder="어떤 일을 할까요?" required>
+          <button class="add-button" type="submit">
+            <span class="plus-icon" aria-hidden="true"></span>
+            추가
+          </button>
+        </div>
+      </form>
+      <p id="storage-status" class="storage-status" role="status" hidden></p>
+      <ul id="tasks" class="task-list" aria-label="할 일 목록" hidden></ul>
+      <div id="empty-state" class="empty-state">
+        <span class="list-icon" aria-hidden="true"></span>
+        <p>아직 할 일이 없어요.</p>
+      </div>
+    </section>
+  </main>
+
+  <template id="task-template">
+    <li class="task">
+      <label class="task-label">
+        <input type="checkbox">
+        <span class="task-title"></span>
+      </label>
+      <button class="delete-button" type="button">삭제</button>
+    </li>
+  </template>
+</body>
+</html>
